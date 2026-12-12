@@ -2,3 +2,5 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');const ctx={docu
 vm.runInContext(`{let a=Array.from({length:40},()=>({type:'CB',loc:{x:.8,y:.83},result:'Swing & miss',b:0,s:2,hand:'R',o:1}));let f=Array.from({length:40},()=>({type:'FB',loc:{x:.63,y:.33},result:'Called strike',b:0,s:0,hand:'R',o:1}));let r=recommend([...a,...f],{b:0,s:2,o:1},'R');if(r[0].type!=='CB'||r[0].name!=='low and away')throw Error(JSON.stringify(r[0]));let q=recommend(f,{b:3,s:2,o:1},'R');if(q.some(x=>!zone({loc:x.target})))throw Error('Three ball outside target');if(recommend([],{b:0,s:0,o:0},'R').length)throw Error('Unknown arsenal');}`,ctx);console.log('Recommendation fixtures passed');
 
 vm.runInContext(`{const d=demoGenerate();if(d.games.length!==30||d.players.length!==4||!d.games.every(g=>g.closed&&replay(g).inning===8))throw Error('Invalid demo season');if(d.games.some(g=>!g.demo))throw Error('Missing demo marker');if(LIVE_KEY===DEMO_KEY)throw Error('Storage collision');console.log('Demo season:',d.games.reduce((n,g)=>n+rowsFor(g).length,0),'pitches');}`,ctx);
+
+// Storage isolation and full simulator smoke tests are run in a stubbed browser environment.
