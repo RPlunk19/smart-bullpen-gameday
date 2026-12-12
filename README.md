@@ -1,1 +1,6 @@
-# smart-bullpen-gameday
+# Smart Bullpen GameDay v0.1
+Standalone, no dependencies, no paid services. Upload all files in this folder to a new GitHub repository, then enable Settings > Pages > Deploy from a branch > main / root. Open the published HTTPS URL in Safari; Share > Add to Home Screen. First online load caches the app for offline use. Local data is browser-specific; use Settings > Download full backup regularly. To test locally, run `python -m http.server 8000` in this folder. Run `node test.cjs` for a basic replay/statistics fixture.
+
+Workflow: add pitchers in Roster, create a game, select pitch type, tap location, select result, optionally enter velocity and target, log. Change pitchers as needed. Correct state for non-pitch events; edit individual pitches or undo last event. Finalize game to include it in the Season dashboard. Reports offer printable/PDF layout, pitch CSV, and coach-entered official outs, earned runs and required rest.
+
+Limitations: no automatic baserunner tracking or inherited-run attribution; mid-plate-appearance pitching changes and non-pitch outs require official scoring review. Season IP uses pitch-derived outs. No automatic IHSA eligibility calculations, Smart Bullpen integration, multi-device sync, or advanced report filters yet. Browser/device UI and offline installation require field testing. Contact quality and locations are manually observed. Target tolerance and goals are preliminary coach-configurable goals (tolerance fixed at 0.10 normalized chart units). No server account or cloud backup.
