@@ -7,3 +7,6 @@ Limitations: no automatic baserunner tracking or inherited-run attribution; mid-
 
 ## v0.2 Smart Pitch Selection
 Live top-three pitch and target suggestions use the active pitcher's recorded history, count, batter handedness, outs, nearby location results and optional intended-target execution. Coach-selected arsenal provides a fallback before history is available. Scores are heuristic, shrunk toward tactical priors for small samples; they are not calibrated probabilities. Runner state, opponent scouting and sequence effects are not yet modeled. Accepting a suggestion fills the intended target only, never the actual location or result. Historical data is preserved under the original storage key.
+
+## v0.3 Demo lab
+Select Enter Demo Mode in the header. A synthetic 30-game season with four fictional pitchers is generated locally. Open Demo to start a practice game or simulate seven defensive innings. During practice, select a target or use a recommendation and simulate the next pitch. The normal charting and reporting screens are available. Exit Demo returns to live records; reset affects only the demo storage key. Demo exports are marked and cannot be restored into live mode. Simulation is heuristic, not a validated player model. Runner scoring, opposing hitter identities and recommendation acceptance comparisons are not implemented.
